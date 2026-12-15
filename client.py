@@ -2,7 +2,7 @@ import asyncio
 import websockets
 
 async def hello():
-    uri = "ws://localhost:8765"
+    uri = "wss://python-websoket.onrender.com"
     # 서버에 비동기 접속
     async with websockets.connect(uri) as websocket:
         msg = "안녕하세요, 웹소켓 세계!"
