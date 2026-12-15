@@ -1,28 +1,17 @@
-## CLIENT ##
+import asyncio
+import websockets
 
-import socket
-from _thread import *
+async def hello():
+    uri = "ws://localhost:8765"
+    # 서버에 비동기 접속
+    async with websockets.connect(uri) as websocket:
+        msg = "안녕하세요, 웹소켓 세계!"
+        print(f"송신: {msg}")
+        await websocket.send(msg)
 
-HOST = '192.168.149.249' ## server에 출력되는 ip를 입력해주세요 ##
-PORT = 9999
+        # 서버의 실시간 응답 대기
+        response = await websocket.recv()
+        print(f"수신: {response}")
 
-client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-client_socket.connect((HOST, PORT))
-
-def recv_data(client_socket):
-    while True:
-        data = client_socket.recv(1024)
-        print("recive : ", repr(data.decode()))
-
-start_new_thread(recv_data, (client_socket,))
-print('>> Connect Server')
-
-while True:
-    message = input()
-    if message == 'quit':
-        close_data = message
-        break
-
-    client_socket.send(message.encode())
-
-client_socket.close()
+if __name__ == "__main__":
+    asyncio.run(hello())
